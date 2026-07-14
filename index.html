@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Belajar n8n - Paham Otomatisasi Tanpa Coding</title>
+    <meta name="description" content="Belajar n8n dengan bahasa awam yang mudah dipahami. Dilengkapi dengan simulasi interaktif, contoh kasus nyata, dan kuis pemahaman gratis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Progress Bar -->
+    <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Navigation / Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area" id="header-logo">
+                <div class="n8n-icon-mock">
+                    <span>n8n</span>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Belajarn8n</span>
+                    <span class="logo-subtitle">Otomatisasi untuk Semua</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#belajar-konsep" class="nav-link active" id="nav-btn-konsep">🧠 Konsep Dasar</a>
+                <a href="#belajar-praktek" class="nav-link" id="nav-btn-praktek">🛠️ Kasus Praktek</a>
+                <a href="#belajar-simulasi" class="nav-link" id="nav-btn-simulasi">⚡ Workspace Simulator</a>
+                <a href="#belajar-kuis" class="nav-link" id="nav-btn-kuis">📝 Uji Pemahaman</a>
+            </nav>
+            <div class="header-theme-toggle">
+                <button id="theme-btn" aria-label="Toggle Theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        
+        <!-- SECTION 1: KONSEP DASAR (INTRO & ANALOGI) -->
+        <section id="belajar-konsep" class="content-section active">
+            <div class="hero-block">
+                <div class="badge">🚀 Panduan Pemula Terlengkap</div>
+                <h1 class="hero-title">Otomatiskan Hidup & Kerjamu dengan <span class="glow-text">n8n</span></h1>
+                <p class="hero-desc">Bikin robot digital asistenmu sendiri yang bisa mindahin data, ngirim chat otomatis, sampai ngolah AI. Semuanya dihubungkan secara visual tanpa perlu jago nulis coding ribet!</p>
+            </div>
+
+            <div class="intro-grid">
+                <!-- Analogi Card -->
+                <div class="glass-card main-intro">
+                    <div class="card-header">
+                        <span class="card-icon">💡</span>
+                        <h2>Analogi Sederhana: "Kantor Pos Pintar"</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>Bayangkan kamu punya asisten yang tugasnya memantau email masuk. Setiap kali ada email berisi <strong>"Laporan Harian"</strong>, asisten tersebut menyalin tabelnya ke Excel, lalu mengirim pesan ke grup WhatsApp tim.</p>
+                        <p>Dulu, untuk membuat sistem ini kamu harus menyewa programmer mahal untuk menulis ratusan baris kode. Sekarang, dengan <strong>n8n</strong>, kamu tinggal menyusun <strong>"kotak-kotak tugas"</strong> (Nodes) dan menyambungkannya dengan garis.</p>
+                        
+                        <div class="analogy-box">
+                            <div class="analogy-item">
+                                <div class="a-label">Trigger (Pemicu)</div>
+                                <div class="a-desc">Surat datang ke Kantor Pos</div>
+                            </div>
+                            <div class="analogy-arrow">➡️</div>
+                            <div class="analogy-item">
+                                <div class="a-label">Node / Action (Proses)</div>
+                                <div class="a-desc">Isi surat dibaca & diubah formatnya</div>
+                            </div>
+                            <div class="analogy-arrow">➡️</div>
+                            <div class="analogy-item">
+                                <div class="a-label">Output (Hasil)</div>
+                                <div class="a-desc">Dikirim ke alamat tujuan baru</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mengapa n8n Card -->
+                <div class="glass-card key-features">
+                    <div class="card-header">
+                        <span class="card-icon">🌟</span>
+                        <h2>Mengapa Pilih n8n?</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="feature-list">
+                            <li>
+                                <strong>Visual Node-Based:</strong> Alur kerja terlihat jelas seperti mind map.
+                            </li>
+                            <li>
+                                <strong>Bisa Self-Hosted (Gratis Selamanya):</strong> Kamu bisa instal di laptop sendiri atau server VPS murah tanpa batasan kuota eksekusi seperti Make.com atau Zapier.
+                            </li>
+                            <li>
+                                <strong>Fleksibilitas Tanpa Batas:</strong> Mendukung ratusan aplikasi populer (Google Sheets, Telegram, WhatsApp, Gmail, Trello, Discord, dll) plus bisa disisipi kode Javascript jika dibutuhkan.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-subtitle">Tiga Pilar Utama n8n</h2>
+            <div class="three-pillars">
+                <!-- Pillar 1 -->
+                <div class="pillar-card">
+                    <div class="pillar-num">01</div>
+                    <h3>Trigger (Pemicu)</h3>
+                    <p>Adalah kejadian awal yang menyalakan workflow Anda. Robot tidak akan jalan jika tidak ada pemicu.</p>
+                    <div class="pillar-examples">
+                        <span>⏰ Setiap Jam/Hari (Cron)</span>
+                        <span>📬 Form diisi pembeli</span>
+                        <span>✉️ Email baru masuk</span>
+                    </div>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="pillar-card">
+                    <div class="pillar-num">02</div>
+                    <h3>Node (Simpul Langkah)</h3>
+                    <p>Setiap kotak yang melakukan tugas tertentu seperti membaca, menyaring, atau mengirim data.</p>
+                    <div class="pillar-examples">
+                        <span>📊 Google Sheet Node</span>
+                        <span>🤖 OpenAI AI Node</span>
+                        <span>💬 Telegram Node</span>
+                    </div>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="pillar-card">
+                    <div class="pillar-num">03</div>
+                    <h3>Data (JSON)</h3>
+                    <p>Format surat digital yang mengalir antar node. Data ini berbentuk pasangan nama dan isi.</p>
+                    <div class="pillar-code">
+                        <pre><code>{
+  "nama": "Budi",
+  "beli": "Kopi",
+  "harga": 15000
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: KASUS PRAKTEK DETAIL -->
+        <section id="belajar-praktek" class="content-section">
+            <div class="hero-block">
+                <div class="badge">🔧 Studi Kasus Nyata</div>
+                <h1 class="hero-title">Panduan Praktek <span class="glow-text">Langkah demi Langkah</span></h1>
+                <p class="hero-desc">Pilih salah satu proyek di bawah ini untuk melihat konfigurasi node n8n secara detail dan cara kerjanya di dunia nyata.</p>
+            </div>
+
+            <!-- Case selector tabs -->
+            <div class="case-tabs">
+                <button class="case-tab active" onclick="switchCase('case-sheet-telegram')">📊 Sheets ➡️ Telegram</button>
+                <button class="case-tab" onclick="switchCase('case-ai-chatbot')">🤖 Auto AI Chatbot</button>
+                <button class="case-tab" onclick="switchCase('case-daily-report')">⏰ Laporan Harian Otomatis</button>
+            </div>
+
+            <!-- CASE 1: Google Sheets to Telegram -->
+            <div id="case-sheet-telegram" class="case-content active">
+                <div class="case-grid">
+                    <div class="case-explanation">
+                        <h2>Menyambung Penjualan Google Sheets ke Chat Telegram Tim</h2>
+                        <p class="case-intro"><strong>Tujuan:</strong> Setiap kali ada pembeli baru mengisi form dan datanya masuk ke Google Sheets, robot n8n akan membaca data itu lalu secara otomatis mengirimkan notifikasi cantik ke grup Telegram sales.</p>
+                        
+                        <div class="step-guide">
+                            <h3>Langkah 1: Setup Trigger (Google Sheets Trigger)</h3>
+                            <p>Kita pakai node <code>Google Sheets Trigger</code> yang memantau baris baru.</p>
+                            <ul>
+                                <li><strong>Event:</strong> Pilih <code>Row Added</code> (Baris Baru Ditambahkan).</li>
+                                <li><strong>Document:</strong> Sambungkan dengan akun Google Drive-mu dan pilih file spreadsheet-nya.</li>
+                                <li><strong>Sheet:</strong> Pilih nama tab (misal: <code>Sheet1</code>).</li>
+                            </ul>
+                            
+                            <h3>Langkah 2: Filter Data Pembelian (Optional/Node Switch)</h3>
+                            <p>Bagaimana kalau kita hanya ingin mengirim notifikasi untuk pembelian di atas Rp 100.000? Kita pasang node <strong>IF / Filter</strong>.</p>
+                            <ul>
+                                <li><strong>Condition:</strong> Jika kolom <code>{{ $json.total_harga }}</code> Lebih dari (>) <code>100000</code>.</li>
+                            </ul>
+
+                            <h3>Langkah 3: Kirim Notifikasi ke Telegram</h3>
+                            <p>Gunakan node <strong>Telegram</strong>.</p>
+                            <ul>
+                                <li><strong>Resource:</strong> Message</li>
+                                <li><strong>Operation:</strong> Send Message</li>
+                                <li><strong>Chat ID:</strong> Masukkan nomor ID grup Telegram-mu.</li>
+                                <li><strong>Text:</strong> Kita rakit template teks dengan data dinamis:
+                                    <pre class="template-pre"><code>🔔 ORDERAN BARU!
+👤 Nama: {{ $json.nama }}
+🛒 Barang: {{ $json.nama_barang }}
+💰 Total: Rp {{ $json.total_harga }}
+🚀 Segera diproses ya Tim!</code></pre>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="case-visual">
+                        <div class="workflow-visualizer">
+                            <span class="v-title">Visualisasi Alur Kerja n8n</span>
+                            <div class="node-flow">
+                                <div class="flow-node trigger-node">
+                                    <div class="n-icon">🟢</div>
+                                    <div class="n-name">GSheets Trigger</div>
+                                    <span class="n-tag">Pemicu Baris Baru</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node condition-node">
+                                    <div class="n-icon">❓</div>
+                                    <div class="n-name">IF (Filter Harga)</div>
+                                    <span class="n-tag">&gt; Rp 100.000</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node action-node">
+                                    <div class="n-icon">🔵</div>
+                                    <div class="n-name">Telegram Send</div>
+                                    <span class="n-tag">Kirim Chat Tim</span>
+                                </div>
+                            </div>
+
+                            <div class="json-output-box">
+                                <span class="json-header">Hasil Data JSON yang Mengalir:</span>
+                                <pre><code id="json-preview-case1">{
+  "nama": "Rian Pratama",
+  "nama_barang": "Keyboard Mechanical RGB",
+  "total_harga": 185000,
+  "tanggal_order": "2026-07-14 12:00:00"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE 2: AI Chatbot -->
+            <div id="case-ai-chatbot" class="case-content">
+                <div class="case-grid">
+                    <div class="case-explanation">
+                        <h2>Membuat Chatbot AI Otomatis dengan Webhook + OpenAI</h2>
+                        <p class="case-intro"><strong>Tujuan:</strong> Membuat URL penerima data khusus (Webhook). Setiap kali ada aplikasi chat mengirim pesan ke Webhook kita, robot n8n akan mengirim pesan itu ke OpenAI (ChatGPT), lalu membalas pesannya secara instan.</p>
+                        
+                        <div class="step-guide">
+                            <h3>Langkah 1: Setup Webhook Node (Pintu Masuk)</h3>
+                            <ul>
+                                <li><strong>HTTP Method:</strong> POST</li>
+                                <li><strong>Path:</strong> <code>tanya-ai</code></li>
+                                <li>Robot n8n akan menghasilkan sebuah link khusus. Link ini yang kita daftarkan di WhatsApp API atau Telegram Bot API sebagai penerima pesan.</li>
+                            </ul>
+
+                            <h3>Langkah 2: Kirim Pertanyaan ke OpenAI</h3>
+                            <p>Pasang node <strong>OpenAI</strong>.</p>
+                            <ul>
+                                <li><strong>Resource:</strong> Chat</li>
+                                <li><strong>Model:</strong> <code>gpt-4o-mini</code> (atau model OpenAI lainnya)</li>
+                                <li><strong>Prompt / Message:</strong> Ambil isi chat dari Webhook menggunakan kode: <code>{{ $json.body.pesan_user }}</code></li>
+                            </ul>
+
+                            <h3>Langkah 3: Mengirim Balasan Kembali</h3>
+                            <p>Kembalikan teks balasan dari OpenAI ke user yang tadi bertanya lewat node balasan webhook atau node aplikasi chat (misal WhatsApp API).</p>
+                        </div>
+                    </div>
+
+                    <div class="case-visual">
+                        <div class="workflow-visualizer">
+                            <span class="v-title">Visualisasi Alur Kerja n8n</span>
+                            <div class="node-flow">
+                                <div class="flow-node trigger-node">
+                                    <div class="n-icon">🟢</div>
+                                    <div class="n-name">Webhook HTTP</div>
+                                    <span class="n-tag">Ada Chat Masuk</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node action-node">
+                                    <div class="n-icon">🤖</div>
+                                    <div class="n-name">OpenAI API</div>
+                                    <span class="n-tag">Pikirkan Jawaban</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node action-node">
+                                    <div class="n-icon">🔵</div>
+                                    <div class="n-name">Respond to Webhook</div>
+                                    <span class="n-tag">Balas Chat User</span>
+                                </div>
+                            </div>
+
+                            <div class="json-output-box">
+                                <span class="json-header">Hasil Data JSON yang Mengalir:</span>
+                                <pre><code>{
+  "body": {
+    "pesan_user": "Bagaimana cara kerja fotosintesis secara singkat?"
+  },
+  "openai_response": "Fotosintesis adalah proses tumbuhan hijau mengubah sinar matahari menjadi energi kimia (makanan) dengan bantuan klorofil, air, dan karbon dioksida."
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE 3: Daily Report -->
+            <div id="case-daily-report" class="case-content">
+                <div class="case-grid">
+                    <div class="case-explanation">
+                        <h2>Kirim Ringkasan Keuangan via Email Setiap Sore</h2>
+                        <p class="case-intro"><strong>Tujuan:</strong> Setiap hari Senin-Jumat jam 17:00 sore, robot otomatis menarik data transaksi hari ini dari database toko, menghitung total keuntungan, lalu mengirim laporan dalam bentuk PDF/Email ke bos pemilik toko.</p>
+                        
+                        <div class="step-guide">
+                            <h3>Langkah 1: Schedule Trigger (Penjadwalan Robot)</h3>
+                            <ul>
+                                <li><strong>Trigger Interval:</strong> <code>Weeks</code></li>
+                                <li><strong>Days of Week:</strong> Senin, Selasa, Rabu, Kamis, Jumat.</li>
+                                <li><strong>Time of Day:</strong> <code>17:00</code> (Jam 5 sore).</li>
+                            </ul>
+
+                            <h3>Langkah 2: Ambil Data Database (MySQL / PostgreSQL / GSheets)</h3>
+                            <ul>
+                                <li>Hubungkan database toko Anda.</li>
+                                <li>Tulis query filter: Ambil transaksi hari ini saja.</li>
+                            </ul>
+
+                            <h3>Langkah 3: Hitung Total Penjualan (Node Code / Summarize)</h3>
+                            <p>Bisa gunakan node <strong>Summarize</strong> (tidak perlu koding) untuk menjumlahkan semua kolom harga transaksi hari ini.</p>
+
+                            <h3>Langkah 4: Kirim Email HTML via Gmail</h3>
+                            <ul>
+                                <li>Hubungkan akun Gmail Anda.</li>
+                                <li><strong>Subject:</strong> <code>Laporan Penjualan Harian - {{ $today }}</code></li>
+                                <li><strong>Email Body (HTML):</strong> Tulis desain email laporan lengkap dengan total pendapatan yang sudah dihitung robot.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="case-visual">
+                        <div class="workflow-visualizer">
+                            <span class="v-title">Visualisasi Alur Kerja n8n</span>
+                            <div class="node-flow">
+                                <div class="flow-node trigger-node">
+                                    <div class="n-icon">🟢</div>
+                                    <div class="n-name">Cron Schedule</div>
+                                    <span class="n-tag">Setiap Jam 17:00</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node action-node">
+                                    <div class="n-icon">💾</div>
+                                    <div class="n-name">Get Database</div>
+                                    <span class="n-tag">Tarik Transaksi</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node action-node">
+                                    <div class="n-icon">🔢</div>
+                                    <div class="n-name">Summarize Data</div>
+                                    <span class="n-tag">Hitung Total</span>
+                                </div>
+                                <div class="flow-line"><span></span></div>
+                                <div class="flow-node action-node">
+                                    <div class="n-icon">📧</div>
+                                    <div class="n-name">Gmail Send</div>
+                                    <span class="n-tag">Email Laporan</span>
+                                </div>
+                            </div>
+
+                            <div class="json-output-box">
+                                <span class="json-header">Hasil Data JSON yang Mengalir:</span>
+                                <pre><code>{
+  "total_transaksi": 42,
+  "omset_kotor": 4250000,
+  "tanggal_laporan": "2026-07-14"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 3: WORKSPACE SIMULATOR (HIGHLY INTERACTIVE) -->
+        <section id="belajar-simulasi" class="content-section">
+            <div class="hero-block">
+                <div class="badge">🎮 Game Simulasi Otomatisasi</div>
+                <h1 class="hero-title">Simulator Canvas <span class="glow-text">n8n Sederhana</span></h1>
+                <p class="hero-desc">Mari coba rakit sendiri alur kerja pertamamu! Klik tombol <strong>"+"</strong> untuk menambahkan Node, sesuaikan parameter, sambungkan jalurnya, lalu klik <strong>"Jalankan Workflow ⚡"</strong> untuk melihat pergerakan data real-time.</p>
+            </div>
+
+            <!-- Interactive Workspace Playground -->
+            <div class="workspace-playground">
+                <div class="workspace-header">
+                    <div class="w-title">
+                        <span class="w-status-dot inactive" id="flow-status-dot"></span>
+                        <span id="flow-status-text">Draft Workflow - Menunggu Desain</span>
+                    </div>
+                    <div class="workspace-actions">
+                        <button class="btn btn-secondary" id="btn-reset-workflow">🧹 Reset</button>
+                        <button class="btn btn-primary" id="btn-run-workflow">Jalankan Workflow ⚡</button>
+                    </div>
+                </div>
+
+                <div class="workspace-layout">
+                    <!-- The Canvas Area -->
+                    <div class="canvas-area" id="canvas-area">
+                        <!-- Connecting lines overlay -->
+                        <svg class="canvas-svg" id="canvas-svg">
+                            <path id="wire-1" d="" class="wire" />
+                            <path id="wire-2" d="" class="wire" />
+                        </svg>
+
+                        <!-- Node 1 (Trigger Node) -->
+                        <div class="canvas-node" id="node-trigger" style="left: 60px; top: 120px;">
+                            <div class="node-header">
+                                <span class="node-type-label">TRIGGER</span>
+                                <span class="node-delete-btn" style="display:none;">&times;</span>
+                            </div>
+                            <div class="node-body-content">
+                                <div class="node-main-info">
+                                    <div class="node-logo">⏰</div>
+                                    <div>
+                                        <div class="node-title">Schedule Trigger</div>
+                                        <div class="node-subtitle">Setiap Hari</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="node-port port-out" id="port-trig-out"></div>
+                        </div>
+
+                        <!-- Add Node Button (Middle Slot) -->
+                        <div class="canvas-add-btn" id="add-btn-slot1" style="left: 280px; top: 155px;">
+                            <button class="add-node-circle" onclick="showNodeLibrary(1)" aria-label="Tambah Node Tengah">+</button>
+                            <span class="add-node-tooltip">Klik untuk pasang Node Proses</span>
+                        </div>
+
+                        <!-- Node 2 (Processor Node) -->
+                        <div class="canvas-node disabled" id="node-processor" style="left: 380px; top: 120px; opacity: 0.4;">
+                            <div class="node-header">
+                                <span class="node-type-label">PROSES / FILTER</span>
+                                <span class="node-delete-btn" onclick="removeNode(2)">&times;</span>
+                            </div>
+                            <div class="node-body-content">
+                                <div class="node-main-info">
+                                    <div class="node-logo" id="node-proc-logo">❓</div>
+                                    <div>
+                                        <div class="node-title" id="node-proc-title">Belum Dipilih</div>
+                                        <div class="node-subtitle" id="node-proc-sub">Klik "+" untuk pilih</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="node-port port-in" id="port-proc-in"></div>
+                            <div class="node-port port-out" id="port-proc-out"></div>
+                        </div>
+
+                        <!-- Add Node Button (End Slot) -->
+                        <div class="canvas-add-btn" id="add-btn-slot2" style="left: 600px; top: 155px;">
+                            <button class="add-node-circle" onclick="showNodeLibrary(2)" aria-label="Tambah Node Akhir">+</button>
+                            <span class="add-node-tooltip">Klik untuk pasang Node Output</span>
+                        </div>
+
+                        <!-- Node 3 (Output Node) -->
+                        <div class="canvas-node disabled" id="node-output" style="left: 700px; top: 120px; opacity: 0.4;">
+                            <div class="node-header">
+                                <span class="node-type-label">OUTPUT</span>
+                                <span class="node-delete-btn" onclick="removeNode(3)">&times;</span>
+                            </div>
+                            <div class="node-body-content">
+                                <div class="node-main-info">
+                                    <div class="node-logo" id="node-out-logo">✉️</div>
+                                    <div>
+                                        <div class="node-title" id="node-out-title">Belum Dipilih</div>
+                                        <div class="node-subtitle" id="node-out-sub">Klik "+" untuk pilih</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="node-port port-in" id="port-out-in"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Panel Konfigurasi & Monitor di sebelah kanan -->
+                    <div class="config-panel">
+                        <div class="panel-section active" id="config-setup-tab">
+                            <h3>Pengaturan Node</h3>
+                            <div class="empty-config" id="empty-config-msg">
+                                <p>Klik salah satu node di canvas untuk melihat dan mengubah konfigurasinya.</p>
+                            </div>
+                            
+                            <!-- Trigger configuration details -->
+                            <div class="node-config-form" id="config-form-trigger" style="display: none;">
+                                <h4>⏰ Schedule Trigger</h4>
+                                <label for="trigger-interval">Jalankan Setiap:</label>
+                                <select id="trigger-interval">
+                                    <option value="daily">Setiap Hari (08:00 Pagi)</option>
+                                    <option value="weekly">Setiap Hari Senin</option>
+                                    <option value="hourly">Setiap Jam</option>
+                                </select>
+                                <p class="config-help">Node ini bertindak sebagai pemicu awal alur otomatisasi Anda.</p>
+                            </div>
+
+                            <!-- Processor Node Configs -->
+                            <div class="node-config-form" id="config-form-proc-math" style="display: none;">
+                                <h4>🔢 Hitung Keuangan (Math)</h4>
+                                <label for="math-multiplier">Kalikan pendapatan kotor dengan:</label>
+                                <input type="number" id="math-multiplier" value="0.9" step="0.1" min="0.1" max="1.5">
+                                <span class="input-info">Simulasi mengalikan omset kotor untuk mencari laba bersih (default: dikali 0.9 atau potongan biaya 10%).</span>
+                            </div>
+
+                            <div class="node-config-form" id="config-form-proc-filter" style="display: none;">
+                                <h4>❓ Saring Data (IF Filter)</h4>
+                                <label for="filter-limit">Batasi hanya omset di atas:</label>
+                                <input type="number" id="filter-limit" value="1000000" step="500000">
+                                <span class="input-info">Data yang kurang dari nilai ini akan dibuang dan tidak dikirim ke output.</span>
+                            </div>
+
+                            <!-- Output Node Configs -->
+                            <div class="node-config-form" id="config-form-out-email" style="display: none;">
+                                <h4>✉️ Kirim Email Gmail</h4>
+                                <label for="email-to">Email Penerima:</label>
+                                <input type="email" id="email-to" value="bosbesar@toko.com">
+                                <label for="email-subject">Subjek:</label>
+                                <input type="text" id="email-subject" value="Laporan Omset Otomatis">
+                            </div>
+
+                            <div class="node-config-form" id="config-form-out-telegram" style="display: none;">
+                                <h4>💬 Telegram Bot Send</h4>
+                                <label for="tg-chatid">Chat ID Group:</label>
+                                <input type="text" id="tg-chatid" value="-10098485743">
+                                <label for="tg-msg">Template Teks:</label>
+                                <textarea id="tg-msg" rows="4">📢 LAPORAN OPERASIONAL&#10;Omset Hari ini: Rp {omset}&#10;Estimasi Laba: Rp {laba}&#10;Status: Aman ✅</textarea>
+                            </div>
+                        </div>
+
+                        <div class="panel-section" id="config-output-tab">
+                            <h3>📊 Output Eksekusi (JSON)</h3>
+                            <div class="console-box">
+                                <div class="console-header">
+                                    <span>Live Console Log</span>
+                                    <button id="btn-clear-console">Clear</button>
+                                </div>
+                                <div class="console-log-content" id="console-logs">
+                                    <span class="log-neutral">[System] Siap dijalankan. Hubungkan Node dan klik 'Jalankan Workflow'.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modals for Node Selection -->
+            <div class="modal" id="node-library-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title">Pilih Node Yang Ingin Dipasang</h3>
+                        <span class="close-modal-btn" onclick="closeNodeLibrary()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Node library contents will be injected here depending on slot -->
+                        <div class="node-library-grid" id="library-grid-container">
+                            <!-- Cards load dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: KUIS INTERAKTIF (UJI PEMAHAMAN) -->
+        <section id="belajar-kuis" class="content-section">
+            <div class="hero-block">
+                <div class="badge">📝 Kuis Singkat</div>
+                <h1 class="hero-title">Seberapa Paham Kamu <span class="glow-text">Tentang n8n?</span></h1>
+                <p class="hero-desc">Kerjakan kuis skenario di bawah ini untuk membuktikan pemahamanmu tentang cara merakit node otomatisasi di n8n.</p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Question Block -->
+                <div class="glass-card quiz-card">
+                    <div class="quiz-progress">
+                        <span>Pertanyaan <span id="quiz-curr-idx">1</span> dari <span id="quiz-total-idx">5</span></span>
+                        <div class="quiz-bar"><div id="quiz-progress-inner" style="width: 20%;"></div></div>
+                    </div>
+                    
+                    <div id="quiz-question-box">
+                        <h3 class="quiz-q-text" id="quiz-q-title">Memuat pertanyaan...</h3>
+                        <div class="quiz-options" id="quiz-options-container">
+                            <!-- Options injected dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <div id="quiz-feedback-box" class="quiz-feedback-box"></div>
+                        <button class="btn btn-primary" id="btn-next-quiz" style="display: none;">Pertanyaan Selanjutnya ➡️</button>
+                    </div>
+                </div>
+
+                <!-- Final Result Screen (Hidden by default) -->
+                <div class="glass-card result-card" id="quiz-result-screen" style="display: none;">
+                    <span class="result-trophy">🏆</span>
+                    <h2>Kuis Selesai!</h2>
+                    <p class="result-score-text">Skormu: <span id="user-score">0</span> / 100</p>
+                    <p id="result-evaluation" class="result-eval-text">Luar biasa! Kamu sudah siap membuat alur otomatisasi pertamamu di n8n.</p>
+                    <button class="btn btn-primary" onclick="restartQuiz()">Coba Lagi 🔁</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Belajarn8n App. Dibuat khusus untuk memahami n8n dengan mudah.</p>
+            <p>Didukung oleh Antigravity AI.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
